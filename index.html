@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AP Students Hub - Your one-stop portal for Andhra Pradesh student resources including results, government jobs, scholarships, and study tips." />
+  <meta name="keywords" content="AP results, APPSC jobs, Andhra Pradesh scholarships, Jagananna schemes, AP inter results, AP 10th results, study tips, AP students" />
+  <meta name="author" content="AP Students Hub" />
+  <meta property="og:title" content="AP Students Hub - Results, Jobs & Scholarships" />
+  <meta property="og:description" content="Your complete guide for AP exam results, government jobs, scholarships and study tips." />
+  <title>AP Students Hub - Results, Jobs, Scholarships & Study Tips</title>
+
+  <!-- AdSense Ready - Replace with your AdSense code -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue-dark:   #0A2342;
+      --blue-mid:    #1A4B8C;
+      --blue-bright: #2563EB;
+      --blue-light:  #DBEAFE;
+      --accent:      #F59E0B;
+      --white:       #FFFFFF;
+      --gray-50:     #F8FAFC;
+      --gray-100:    #F1F5F9;
+      --gray-400:    #94A3B8;
+      --gray-600:    #475569;
+      --gray-800:    #1E293B;
+      --radius:      12px;
+      --shadow:      0 4px 24px rgba(10,35,66,0.10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--gray-800);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--blue-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+    .nav-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: var(--blue-mid); color: var(--white); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0; background: var(--blue-dark); padding: 12px 20px 20px; gap: 4px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-bright) 100%);
+      padding: 72px 20px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+      top: -200px; right: -100px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,158,11,0.18);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(245,158,11,0.35);
+    }
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      color: #93C5FD;
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--blue-dark);
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(245,158,11,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,158,11,0.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.35);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .stat-item strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--blue-bright);
+    }
+    .stat-item span { font-size: 0.85rem; color: var(--gray-600); font-weight: 500; }
+    @media (max-width: 600px) { .stats-inner { grid-template-columns: repeat(2,1fr); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 60px 20px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+    .section-sub { color: var(--gray-600); font-size: 0.97rem; margin-bottom: 36px; max-width: 560px; }
+
+    /* ── CARDS ── */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(10,35,66,0.13); }
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+    .icon-blue  { background: var(--blue-light); }
+    .icon-amber { background: #FEF3C7; }
+    .icon-green { background: #D1FAE5; }
+    .icon-purple{ background: #EDE9FE; }
+    .card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px; }
+    .card p  { font-size: 0.88rem; color: var(--gray-600); margin-bottom: 16px; line-height: 1.55; }
+    .card-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue-bright);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* ── UPDATES ── */
+    #home { background: var(--gray-50); }
+    .update-list { display: flex; flex-direction: column; gap: 14px; }
+    .update-item {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-left: 4px solid var(--blue-bright);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(10,35,66,0.06);
+    }
+    .update-date {
+      background: var(--blue-light);
+      color: var(--blue-mid);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .update-text strong { font-size: 0.95rem; color: var(--blue-dark); display: block; margin-bottom: 3px; }
+    .update-text span  { font-size: 0.84rem; color: var(--gray-600); }
+    .new-badge {
+      background: #FEE2E2;
+      color: #B91C1C;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── RESULTS ── */
+    #results { background: var(--white); }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .result-card {
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+    .result-card:hover { transform: translateY(-3px); }
+    .result-header {
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .result-body { padding: 18px 20px; }
+    .result-body p { font-size: 0.87rem; color: var(--gray-600); margin-bottom: 14px; }
+    .result-status {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .status-live    { background: #D1FAE5; color: #065F46; }
+    .status-soon    { background: #FEF3C7; color: #92400E; }
+    .status-process { background: var(--blue-light); color: var(--blue-mid); }
+    .result-body a {
+      display: block;
+      text-align: center;
+      background: var(--blue-bright);
+      color: var(--white);
+      text-decoration: none;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .result-body a:hover { background: var(--blue-mid); }
+
+    /* ── JOBS ── */
+    #jobs { background: var(--gray-50); }
+    .job-list { display: flex; flex-direction: column; gap: 16px; }
+    .job-item {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+    .job-info h4 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 4px; }
+    .job-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .job-tag {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .tag-dept  { background: var(--blue-light); color: var(--blue-mid); }
+    .tag-posts { background: #D1FAE5; color: #065F46; }
+    .tag-last  { background: #FEF3C7; color: #92400E; }
+    .job-item a {
+      background: var(--blue-bright);
+      color: var(--white);
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 9px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .job-item a:hover { background: var(--blue-dark); }
+
+    /* ── SCHOLARSHIPS ── */
+    #scholarships { background: var(--white); }
+    .scheme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+    .scheme-card {
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+      position: relative;
+    }
+    .scheme-card:hover { transform: translateY(-4px); }
+    .scheme-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; }
+    .scheme-card p  { font-size: 0.87rem; color: var(--gray-600); margin-bottom: 14px; line-height: 1.55; }
+    .scheme-amount {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--blue-bright);
+      margin-bottom: 14px;
+    }
+    .scheme-amount small { font-size: 0.75rem; color: var(--gray-400); font-family: 'Inter', sans-serif; font-weight: 500; }
+    .scheme-card a {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue-bright);
+      text-decoration: none;
+    }
+    .scheme-card a:hover { text-decoration: underline; }
+
+    /* ── STUDY TIPS ── */
+    #studytips { background: var(--gray-50); }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 22px; }
+    .tip-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .tip-number {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--blue-light);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .tip-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; }
+    .tip-card p  { font-size: 0.88rem; color: var(--gray-600); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info h3 { font-size: 1.1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 14px; }
+    .contact-info p  { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 20px; line-height: 1.6; }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .contact-detail .icon-box {
+      width: 40px; height: 40px;
+      background: var(--blue-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-detail span { font-size: 0.9rem; color: var(--gray-800); font-weight: 500; }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .contact-form input,
+    .contact-form textarea {
+      border: 1.5px solid var(--gray-100);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-800);
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--blue-bright); }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .contact-form button {
+      background: var(--blue-bright);
+      color: var(--white);
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+    }
+    .contact-form button:hover { background: var(--blue-dark); }
+
+    /* ── AD PLACEHOLDER ── */
+    .ad-placeholder {
+      background: var(--gray-100);
+      border: 2px dashed var(--gray-400);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      color: var(--gray-400);
+      font-size: 0.85rem;
+      margin: 30px auto;
+      max-width: 728px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue-dark);
+      color: #94A3B8;
+      padding: 48px 20px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 700px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+    .footer-brand h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .footer-brand h3 span { color: var(--accent); }
+    .footer-brand p { font-size: 0.87rem; line-height: 1.6; }
+    .footer-col h4 { color: var(--white); font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { color: #94A3B8; text-decoration: none; font-size: 0.87rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.83rem;
+    }
+    .footer-bottom a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">AP Students <span>Hub</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">🏠 Home</a></li>
+      <li><a href="#results">📋 Results</a></li>
+      <li><a href="#jobs">💼 Jobs</a></li>
+      <li><a href="#scholarships">🎓 Scholarships</a></li>
+      <li><a href="#studytips">📚 Study Tips</a></li>
+      <li><a href="#contact">✉️ Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Andhra Pradesh Students Portal</div>
+  <h1>Your Gateway to<br><span>Results, Jobs & Scholarships</span></h1>
+  <p>Everything an AP student needs — exam results, government job notifications, scholarship schemes, and proven study tips — all in one place.</p>
+  <div class="hero-btns">
+    <a href="#results" class="btn-primary">Check Results →</a>
+    <a href="#jobs" class="btn-outline">Latest Jobs</a>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><strong>50,000+</strong><span>Students Helped</span></div>
+    <div class="stat-item"><strong>200+</strong><span>Job Notifications</span></div>
+    <div class="stat-item"><strong>15+</strong><span>Scholarships Listed</span></div>
+    <div class="stat-item"><strong>Daily</strong><span>Updates Posted</span></div>
+  </div>
+</div>
+
+<!-- AD PLACEHOLDER (top) -->
+<div class="ad-placeholder" style="margin:24px auto; max-width:900px; padding: 0 20px;">
+  <div style="background:var(--gray-100);border:2px dashed var(--gray-400);border-radius:12px;padding:20px;color:var(--gray-400);font-size:0.85rem;">
+    📢 Advertisement Space — Replace with your Google AdSense code
+  </div>
+</div>
+
+<!-- HOME / LATEST UPDATES -->
+<section id="home">
+  <div class="section-inner">
+    <div class="section-label">What's New</div>
+    <h2 class="section-title">Latest Updates</h2>
+    <p class="section-sub">Stay informed with the most recent notifications, results, and announcements for AP students.</p>
+
+    <div class="update-list">
+      <div class="update-item">
+        <div class="update-date">Jun 2026</div>
+        <div class="update-text">
+          <strong>AP Inter 1st & 2nd Year Results 2026 Released <span class="new-badge">NEW</span></strong>
+          <span>Board of Intermediate Education AP has released the results. Check your marks on bie.ap.gov.in</span>
+        </div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">Jun 2026</div>
+        <div class="update-text">
+          <strong>APPSC Group-II Notification 2026 — 897 Posts <span class="new-badge">NEW</span></strong>
+          <span>Applications open for Group-II Services. Last date to apply: July 15, 2026.</span>
+        </div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">May 2026</div>
+        <div class="update-text">
+          <strong>Jagananna Vidya Deevena — New Payments Released</strong>
+          <span>Fee reimbursement payments for 2025-26 academic year credited to student accounts.</span>
+        </div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">May 2026</div>
+        <div class="update-text">
+          <strong>AP SSC (10th Class) Results 2026 Announced</strong>
+          <span>AP 10th class results declared. Overall pass percentage: 92.4%. Check bseap.org</span>
+        </div>
+      </div>
+      <div class="update-item">
+        <div class="update-date">Apr 2026</div>
+        <div class="update-text">
+          <strong>AP EAMCET 2026 Hall Tickets Released</strong>
+          <span>Engineering, Agriculture & Medical Common Entrance Test admit cards available for download.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section style="background:var(--white); padding:40px 20px;">
+  <div class="section-inner">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon icon-blue">📋</div>
+        <h3>Exam Results</h3>
+        <p>Check AP 10th, Intermediate, Degree and competitive exam results quickly and easily.</p>
+        <a href="#results" class="card-link">View Results →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-amber">💼</div>
+        <h3>Government Jobs</h3>
+        <p>Latest APPSC, APSPSC, and other AP government job notifications with eligibility details.</p>
+        <a href="#jobs" class="card-link">Browse Jobs →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-green">🎓</div>
+        <h3>Scholarships</h3>
+        <p>Jagananna schemes, fee reimbursement, merit scholarships and more for AP students.</p>
+        <a href="#scholarships" class="card-link">Find Scholarships →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-purple">📚</div>
+        <h3>Study Tips</h3>
+        <p>Proven strategies for APPSC, EAMCET, and board exam preparation to boost your scores.</p>
+        <a href="#studytips" class="card-link">Start Learning →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-inner">
+    <div class="section-label">Academic Results</div>
+    <h2 class="section-title">AP Exam Results 2026</h2>
+    <p class="section-sub">Find the latest results for all major Andhra Pradesh board and competitive examinations.</p>
+
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-header">📖 AP SSC (10th) Results</div>
+        <div class="result-body">
+          <span class="result-status status-live">✅ Results Live</span>
+          <p>AP 10th Class Results 2026 declared. Check your marks, grade, and download marksheet from the official BSE AP portal.</p>
+          <a href="https://bseap.org" target="_blank" rel="noopener">Check Result on bseap.org →</a>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-header">📗 AP Inter (1st Year) Results</div>
+        <div class="result-body">
+          <span class="result-status status-live">✅ Results Live</span>
+          <p>AP Intermediate 1st Year Results 2026 released by BIEAP. Check subject-wise marks and overall result status.</p>
+          <a href="https://bie.ap.gov.in" target="_blank" rel="noopener">Check Result on bie.ap.gov.in →</a>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-header">📘 AP Inter (2nd Year) Results</div>
+        <div class="result-body">
+          <span class="result-status status-live">✅ Results Live</span>
+          <p>AP Intermediate 2nd Year Results 2026 declared. Download hallticket-wise marks memo from the BIEAP official site.</p>
+          <a href="https://bie.ap.gov.in" target="_blank" rel="noopener">Check Result on bie.ap.gov.in →</a>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-header">🏛️ AP EAMCET Results</div>
+        <div class="result-body">
+          <span class="result-status status-soon">⏳ Expected Soon</span>
+          <p>AP EAMCET 2026 Engineering & Medical entrance exam results expected to be released shortly after exam completion.</p>
+          <a href="https://cets.apsche.ap.gov.in" target="_blank" rel="noopener">Visit Official Portal →</a>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-header">🎓 AP ICET Results</div>
+        <div class="result-body">
+          <span class="result-status status-process">🔄 Processing</span>
+          <p>AP Integrated Common Entrance Test (MBA/MCA) 2026 results are under processing by APSCHE.</p>
+          <a href="https://cets.apsche.ap.gov.in" target="_blank" rel="noopener">Visit Official Portal →</a>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-header">📜 APPSC Results</div>
+        <div class="result-body">
+          <span class="result-status status-live">✅ Available</span>
+          <p>APPSC Group-I, Group-II, and other civil services examination results. Check your merit list and selection status.</p>
+          <a href="https://psc.ap.gov.in" target="_blank" rel="noopener">Check on psc.ap.gov.in →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AD PLACEHOLDER (middle) -->
+<div style="padding: 0 20px;">
+  <div class="ad-placeholder">
+    📢 Advertisement Space — Replace with your Google AdSense code
+  </div>
+</div>
+
+<!-- JOBS -->
+<section id="jobs">
+  <div class="section-inner">
+    <div class="section-label">Government Jobs</div>
+    <h2 class="section-title">Latest AP Job Notifications</h2>
+    <p class="section-sub">Current openings in Andhra Pradesh government departments. Apply before the deadline!</p>
+
+    <div class="job-list">
+      <div class="job-item">
+        <div class="job-info">
+          <h4>APPSC Group-II Services 2026</h4>
+          <div class="job-meta">
+            <span class="job-tag tag-dept">APPSC</span>
+            <span class="job-tag tag-posts">897 Posts</span>
+            <span class="job-tag tag-last">Last Date: 15 Jul 2026</span>
+          </div>
+        </div>
+        <a href="https://psc.ap.gov.in" target="_blank" rel="noopener">Apply Now</a>
+      </div>
+      <div class="job-item">
+        <div class="job-info">
+          <h4>AP Police Constable Recruitment 2026</h4>
+          <div class="job-meta">
+            <span class="job-tag tag-dept">AP Police</span>
+            <span class="job-tag tag-posts">1,500+ Posts</span>
+            <span class="job-tag tag-last">Last Date: 30 Jul 2026</span>
+          </div>
+        </div>
+        <a href="https://slprb.ap.gov.in" target="_blank" rel="noopener">Apply Now</a>
+      </div>
+      <div class="job-item">
+        <div class="job-info">
+          <h4>AP Teacher Recruitment (DSC) 2026</h4>
+          <div class="job-meta">
+            <span class="job-tag tag-dept">AP DSC</span>
+            <span class="job-tag tag-posts">3,000+ Posts</span>
+            <span class="job-tag tag-last">Notification Soon</span>
+          </div>
+        </div>
+        <a href="https://apdsc.apcfss.in" target="_blank" rel="noopener">View Details</a>
+      </div>
+      <div class="job-item">
+        <div class="job-info">
+          <h4>APSSDC Skill Development Jobs 2026</h4>
+          <div class="job-meta">
+            <span class="job-tag tag-dept">APSSDC</span>
+            <span class="job-tag tag-posts">Various Posts</span>
+            <span class="job-tag tag-last">Ongoing</span>
+          </div>
+        </div>
+        <a href="https://apssdc.in" target="_blank" rel="noopener">Apply Now</a>
+      </div>
+      <div class="job-item">
+        <div class="job-info">
+          <h4>AP High Court Recruitment 2026</h4>
+          <div class="job-meta">
+            <span class="job-tag tag-dept">AP High Court</span>
+            <span class="job-tag tag-posts">250 Posts</span>
+            <span class="job-tag tag-last">Last Date: 20 Aug 2026</span>
+          </div>
+        </div>
+        <a href="https://hc.ap.nic.in" target="_blank" rel="noopener">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section id="scholarships">
+  <div class="section-inner">
+    <div class="section-label">Financial Aid</div>
+    <h2 class="section-title">Scholarships & Government Schemes</h2>
+    <p class="section-sub">AP government welfare schemes and scholarships to support your education journey.</p>
+
+    <div class="scheme-grid">
+      <div class="scheme-card">
+        <h3>🎓 Jagananna Vidya Deevena</h3>
+        <div class="scheme-amount">100% Fee Reimbursement <small>/ year</small></div>
+        <p>Full tuition fee reimbursement for students from families with annual income below ₹2.5 lakh studying in recognized colleges.</p>
+        <a href="https://navasakam.ap.gov.in" target="_blank" rel="noopener">Apply / Know More →</a>
+      </div>
+      <div class="scheme-card">
+        <h3>📚 Jagananna Vasathi Deevena</h3>
+        <div class="scheme-amount">₹20,000 <small>/ year</small></div>
+        <p>Living expenses support for students staying in hostels or rented accommodation near their college. Direct DBT to mother's account.</p>
+        <a href="https://navasakam.ap.gov.in" target="_blank" rel="noopener">Apply / Know More →</a>
+      </div>
+      <div class="scheme-card">
+        <h3>🏅 AP Post-Matric Scholarship</h3>
+        <div class="scheme-amount">Up to ₹15,000 <small>/ year</small></div>
+        <p>Scholarship for SC, ST, BC, EBC, and minority students studying in post-matric courses (11th, degree, diploma, PG).</p>
+        <a href="https://apepass.apcfss.in" target="_blank" rel="noopener">Apply on EPASS Portal →</a>
+      </div>
+      <div class="scheme-card">
+        <h3>💡 AP Merit Scholarship</h3>
+        <div class="scheme-amount">₹5,000 – ₹10,000 <small>/ year</small></div>
+        <p>Awarded to students who score above 75% in AP 10th or Intermediate exams. No income limit for top merit students.</p>
+        <a href="https://scholarships.gov.in" target="_blank" rel="noopener">Apply on NSP Portal →</a>
+      </div>
+      <div class="scheme-card">
+        <h3>🔬 APSCHE Research Fellowship</h3>
+        <div class="scheme-amount">₹25,000 <small>/ month</small></div>
+        <p>For PhD and research students in AP universities. Covers stipend and research expenses for eligible candidates.</p>
+        <a href="https://apsche.ap.gov.in" target="_blank" rel="noopener">Know More →</a>
+      </div>
+      <div class="scheme-card">
+        <h3>🌐 Overseas Scholarship (AP)</h3>
+        <div class="scheme-amount">Up to ₹20 Lakh <small>/ course</small></div>
+        <p>Financial support for SC/ST meritorious students to pursue higher studies abroad in top ranked universities.</p>
+        <a href="https://www.apsche.ap.gov.in" target="_blank" rel="noopener">Check Eligibility →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY TIPS -->
+<section id="studytips">
+  <div class="section-inner">
+    <div class="section-label">Exam Preparation</div>
+    <h2 class="section-title">Study Tips for AP Students</h2>
+    <p class="section-sub">Practical strategies to help you score better in board exams, EAMCET, APPSC, and other competitive tests.</p>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-number">01</div>
+        <h3>Create a Daily Study Schedule</h3>
+        <p>Divide your subjects across the week. Give more time to difficult subjects. Study 4–6 hours daily with short breaks every 45 minutes using the Pomodoro technique.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-number">02</div>
+        <h3>Focus on Previous Year Papers</h3>
+        <p>For APPSC and board exams, solving last 10 years' question papers is the most effective strategy. It helps you understand the exam pattern and important topics.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-number">03</div>
+        <h3>Use Free Online Resources</h3>
+        <p>Platforms like Khan Academy, YouTube (Telugu channels), and NPTEL offer free high-quality content. Use them to understand concepts better without spending money.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-number">04</div>
+        <h3>Revise Regularly</h3>
+        <p>Read your notes after 1 day, 1 week, and 1 month. This spaced repetition technique improves long-term memory and helps retain what you study effectively.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-number">05</div>
+        <h3>Join Study Groups</h3>
+        <p>Studying with friends or joining online Telegram groups for AP exam preparation helps you stay motivated, share resources, and clear doubts faster.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-number">06</div>
+        <h3>Take Care of Your Health</h3>
+        <p>Sleep 7–8 hours daily. Eat nutritious food and exercise for 30 minutes. A healthy body supports better concentration, memory, and performance in exams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AD PLACEHOLDER (bottom) -->
+<div style="padding: 0 20px;">
+  <div class="ad-placeholder">
+    📢 Advertisement Space — Replace with your Google AdSense code
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Have questions about results, jobs, or scholarships? Send us a message and we'll help you out.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>We're here to help AP Students</h3>
+        <p>Whether you have questions about a scholarship scheme, need help finding a job notification, or want to suggest content — reach out to us anytime.</p>
+        <div class="contact-detail">
+          <div class="icon-box">📧</div>
+          <span>contact@apstudentshub.com</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon-box">📍</div>
+          <span>Andhra Pradesh, India</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon-box">⏰</div>
+          <span>Mon – Sat: 9 AM to 6 PM</span>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Your Email" />
+          <input type="text" placeholder="Subject (e.g. Scholarship Query)" />
+          <textarea placeholder="Write your message here..."></textarea>
+          <button onclick="alert('Thank you! We will reply within 24 hours.')">Send Message ✉️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>AP Students <span>Hub</span></h3>
+        <p>Your trusted portal for AP exam results, government jobs, scholarships, and study resources. Helping Andhra Pradesh students achieve their dreams.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#jobs">Jobs</a></li>
+          <li><a href="#scholarships">Scholarships</a></li>
+          <li><a href="#studytips">Study Tips</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Official Sites</h4>
+        <ul>
+          <li><a href="https://bseap.org" target="_blank" rel="noopener">BSE AP (10th)</a></li>
+          <li><a href="https://bie.ap.gov.in" target="_blank" rel="noopener">BIE AP (Inter)</a></li>
+          <li><a href="https://psc.ap.gov.in" target="_blank" rel="noopener">APPSC</a></li>
+          <li><a href="https://apepass.apcfss.in" target="_blank" rel="noopener">AP EPASS</a></li>
+          <li><a href="https://apsche.ap.gov.in" target="_blank" rel="noopener">APSCHE</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AP Students Hub. All rights reserved.</span>
+      <span>Made with ❤️ for AP Students | <a href="#home">Back to Top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  // Close nav on link click (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
